@@ -33,8 +33,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
+    // data-scroll-behavior="smooth": globals.css makes scrolling smooth, but
+    // page changes should jump to the top instantly. Without this, Next 16
+    // glides up through the new page and fires every scroll reveal on the
+    // way, so they've already played by the time you scroll to them.
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="antialiased">{children}</body>
