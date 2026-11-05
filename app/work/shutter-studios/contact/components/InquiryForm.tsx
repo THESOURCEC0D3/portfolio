@@ -1,9 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Reveal from "@/app/components/motion/Reveal";
 
 export default function InquiryForm() {
   const [submitted, setSubmitted] = useState(false);
+
+  // Swapping the long form for the short thank-you message makes the page
+  // much shorter, which leaves the message above the screen. Bring it back
+  // into view so the visitor actually sees their confirmation.
+  useEffect(() => {
+    if (submitted) {
+      document.getElementById("inquiry-form")?.scrollIntoView({ block: "start" });
+    }
+  }, [submitted]);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -16,15 +26,19 @@ export default function InquiryForm() {
       className="py-20 md:py-28 px-6 md:px-10 bg-[var(--color-dark-elevated)]"
     >
       <div className="max-w-3xl mx-auto">
-        <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
-          Inquiry Form
-        </p>
-        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[var(--color-cream)] leading-[1.1] tracking-tight mb-12">
-          Tell us about your <span className="italic">day.</span>
-        </h2>
+        <Reveal>
+          <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
+            Inquiry Form
+          </p>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[var(--color-cream)] leading-[1.1] tracking-tight mb-12">
+            Tell us about your <span className="italic">day.</span>
+          </h2>
+        </Reveal>
 
         {submitted ? (
-          <div className="border-t border-[var(--color-cream)]/20 pt-8">
+          // Mounts on submit while already on screen, so it fades up
+          // straight away in place of the form
+          <Reveal className="border-t border-[var(--color-cream)]/20 pt-8">
             <p className="font-mono text-xs text-[var(--color-gold)] mb-4">
               Message Received
             </p>
@@ -32,10 +46,10 @@ export default function InquiryForm() {
               Thanks for reaching out.
             </h3>
             <p className="text-[var(--color-muted)] text-base md:text-lg leading-relaxed">
-              We've received your inquiry and will come back to you within one
-              business day with a detailed response.
+              We&apos;ve received your inquiry and will come back to you within
+              one business day with a detailed response.
             </p>
-          </div>
+          </Reveal>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-8">
             <div>

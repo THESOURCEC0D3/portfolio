@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Reveal from "@/app/components/motion/Reveal";
+import { STAGGER } from "@/app/components/motion/tokens";
 import Footer from "../components/Footer";
 
 const weddings = [
@@ -132,7 +134,7 @@ function GallerySection({
   return (
     <section className="py-10 md:py-18 px-6 md:px-10">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-12 md:mb-16 max-w-2xl">
+        <Reveal className="mb-12 md:mb-16 max-w-2xl">
           <p className="font-mono text-xs text-[var(--color-gold)] mb-4">
             {label}
           </p>
@@ -142,12 +144,16 @@ function GallerySection({
           <p className="text-[var(--color-muted)] text-base md:text-lg leading-relaxed">
             {description}
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-          {images.map((image) => (
-            <div
+          {images.map((image, index) => (
+            // Each photo watches the scroll on its own, so lower rows wait
+            // until they're actually on screen. The small delay by column
+            // makes each row ripple in from left to right.
+            <Reveal
               key={image.src}
+              delay={(index % 3) * STAGGER.base}
               className="relative aspect-[3/4] overflow-hidden"
             >
               <Image
@@ -157,7 +163,7 @@ function GallerySection({
                 className="object-cover hover:scale-105 transition-transform duration-700"
                 sizes="(max-width: 768px) 50vw, 33vw"
               />
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -170,14 +176,14 @@ export default function PortfolioPage() {
     <main className="bg-[var(--color-dark)]">
       <section className="pt-32 md:pt-40 pb-16 md:pb-20 px-6 md:px-10">
         <div className="max-w-7xl mx-auto">
-          <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
+          <p className="pf-intro-rise font-mono text-xs text-[var(--color-gold)] mb-6">
             The Archive
           </p>
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-[var(--color-cream)] leading-[1.05] tracking-tight mb-8 max-w-4xl">
+          <h1 className="pf-intro-rise [animation-delay:100ms] font-serif text-5xl md:text-7xl lg:text-8xl text-[var(--color-cream)] leading-[1.05] tracking-tight mb-8 max-w-4xl">
             A working <span className="italic">archive</span> of moments worth
             keeping.
           </h1>
-          <p className="text-[var(--color-muted)] text-base md:text-lg leading-relaxed max-w-xl">
+          <p className="pf-intro-rise [animation-delay:250ms] text-[var(--color-muted)] text-base md:text-lg leading-relaxed max-w-xl">
             Selected work across weddings, portraits, and events — shot across
             Nigeria, edited with care.
           </p>

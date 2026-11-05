@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/app/components/motion/Reveal";
+import { STAGGER } from "@/app/components/motion/tokens";
 
 const featuredImages = [
   {
@@ -38,7 +40,7 @@ export default function FeaturedGallery() {
   return (
     <section className="bg-[var(--color-dark)] py-24 md:py-32 px-6 md:px-10">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 md:mb-20 gap-6">
+        <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 md:mb-20 gap-6">
           <div>
             <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
               Selected Work
@@ -54,12 +56,15 @@ export default function FeaturedGallery() {
           >
             See full portfolio →
           </Link>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
           {featuredImages.map((image, index) => (
-            <div
+            // Each photo watches the scroll on its own; the column-based
+            // delay makes each row ripple in from left to right
+            <Reveal
               key={image.src}
+              delay={(index % 3) * STAGGER.base}
               className={`relative overflow-hidden ${
                 image.span === "tall" ? "aspect-[3/4]" : "aspect-[4/5]"
               }`}
@@ -71,7 +76,7 @@ export default function FeaturedGallery() {
                 className="object-cover hover:scale-105 transition-transform duration-700"
                 sizes="(max-width: 768px) 50vw, 33vw"
               />
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

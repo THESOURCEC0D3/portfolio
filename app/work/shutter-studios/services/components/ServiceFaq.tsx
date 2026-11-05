@@ -1,3 +1,5 @@
+import Reveal from "@/app/components/motion/Reveal";
+
 const faqs = [
   {
     question: "Do you travel outside Port Harcourt?",
@@ -30,16 +32,18 @@ export default function ServicesFAQ() {
   return (
     <section className="py-20 md:py-28 px-6 md:px-10 bg-[var(--color-dark-elevated)]">
       <div className="max-w-4xl mx-auto">
-        <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
-          Common Questions
-        </p>
-        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[var(--color-cream)] leading-[1.1] tracking-tight mb-12">
-          What people <span className="italic">usually ask.</span>
-        </h2>
+        <Reveal>
+          <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
+            Common Questions
+          </p>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[var(--color-cream)] leading-[1.1] tracking-tight mb-12">
+            What people <span className="italic">usually ask.</span>
+          </h2>
+        </Reveal>
 
         <div className="space-y-10">
           {faqs.map((faq, index) => (
-            <div
+            <Reveal
               key={faq.question}
               className="pb-10 border-b border-[var(--color-cream)]/10 last:border-b-0"
             >
@@ -52,7 +56,7 @@ export default function ServicesFAQ() {
               <p className="text-[var(--color-muted)] text-base md:text-lg leading-relaxed">
                 {faq.answer}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

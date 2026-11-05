@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/app/components/motion/Reveal";
 
 export default function AboutPreview() {
   return (
     <section className="bg-[var(--color-dark)] py-24 md:py-32 px-6 md:px-10">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-          <div className="relative aspect-[4/5] w-full overflow-hidden">
+          <Reveal className="relative aspect-[4/5] w-full overflow-hidden">
             <Image
               src="/images/shutter-studios/hero/hero-about.png"
               alt="Shutter Studios — three women in traditional Nigerian dress"
@@ -14,9 +15,9 @@ export default function AboutPreview() {
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={0.15}>
             <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
               The Studio
             </p>
@@ -44,7 +45,7 @@ export default function AboutPreview() {
             >
               More about the studio →
             </Link>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

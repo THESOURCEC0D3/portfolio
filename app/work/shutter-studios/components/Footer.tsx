@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/app/components/motion/Reveal";
+import Stagger, { StaggerItem } from "@/app/components/motion/Stagger";
+import { DUR } from "@/app/components/motion/tokens";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -19,7 +22,7 @@ export default function Footer() {
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-dark)] via-transparent to-[var(--color-dark)]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 pt-24 md:pt-32 pb-10">
-          <div className="mb-20 md:mb-32">
+          <Reveal duration={DUR.slow} className="mb-20 md:mb-32">
             <p className="font-mono text-xs text-[var(--color-gold)] mb-8">
               Shutter Studios
             </p>
@@ -28,10 +31,10 @@ export default function Footer() {
               See you on the <span className="italic">other side</span> of the
               lens.
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-16 pb-16 border-b border-[var(--color-cream)]/10">
-            <div>
+          <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-16 pb-16 border-b border-[var(--color-cream)]/10">
+            <StaggerItem>
               <p className="font-mono text-xs text-[var(--color-muted)] mb-4">
                 Studio
               </p>
@@ -61,9 +64,9 @@ export default function Footer() {
                   </Link>
                 </li>
               </ul>
-            </div>
+            </StaggerItem>
 
-            <div>
+            <StaggerItem>
               <p className="font-mono text-xs text-[var(--color-muted)] mb-4">
                 Contact
               </p>
@@ -87,9 +90,9 @@ export default function Footer() {
                   </a>
                 </li>
               </ul>
-            </div>
+            </StaggerItem>
 
-            <div>
+            <StaggerItem>
               <p className="font-mono text-xs text-[var(--color-muted)] mb-4">
                 Elsewhere
               </p>
@@ -111,9 +114,9 @@ export default function Footer() {
                   </a>
                 </li>
               </ul>
-            </div>
+            </StaggerItem>
 
-            <div>
+            <StaggerItem>
               <p className="font-mono text-xs text-[var(--color-muted)] mb-4">
                 Studio
               </p>
@@ -124,10 +127,13 @@ export default function Footer() {
                 <br />
                 Nigeria.
               </p>
-            </div>
-          </div>
+            </StaggerItem>
+          </Stagger>
 
-          <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+          <Reveal
+            y={0}
+            className="flex flex-col md:flex-row md:justify-between md:items-center gap-4"
+          >
             <p className="font-mono text-xs text-[var(--color-muted)]">
               © {currentYear} Shutter Studios. All rights reserved.
             </p>
@@ -140,7 +146,7 @@ export default function Footer() {
                 Jonathan Precious
               </a>
             </p>
-          </div>
+          </Reveal>
         </div>
       </footer>
     </>

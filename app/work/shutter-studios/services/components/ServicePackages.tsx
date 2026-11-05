@@ -1,3 +1,5 @@
+import Reveal from "@/app/components/motion/Reveal";
+
 const packages = [
   {
     label: "Weddings",
@@ -49,7 +51,7 @@ export default function ServicePackages() {
       <div className="max-w-7xl mx-auto">
         <div className="space-y-20 md:space-y-28">
           {packages.map((pkg) => (
-            <div
+            <Reveal
               key={pkg.label}
               className="grid md:grid-cols-3 gap-8 md:gap-12 pt-12 border-t border-[var(--color-cream)]/10"
             >
@@ -71,7 +73,7 @@ export default function ServicePackages() {
                 </p>
 
                 <p className="font-mono text-xs text-[var(--color-gold)] mb-4">
-                  What's included
+                  What&apos;s included
                 </p>
                 <ul className="space-y-3">
                   {pkg.includes.map((item) => (
@@ -87,7 +89,7 @@ export default function ServicePackages() {
                   ))}
                 </ul>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

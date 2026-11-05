@@ -1,3 +1,4 @@
+import MotionProvider from "@/app/components/motion/MotionProvider";
 import ShutterNavigation from "./components/ShutterNavigation";
 
 export const metadata = {
@@ -14,8 +15,17 @@ export default function ShutterStudiosLayout({
 }) {
   return (
     <>
-      <ShutterNavigation />
-      {children}
+      {/* Scroll reveals start hidden and need JS to play; without JS, show
+          everything immediately */}
+      <noscript>
+        <style>
+          {`[data-reveal]{opacity:1!important;transform:none!important}`}
+        </style>
+      </noscript>
+      <MotionProvider>
+        <ShutterNavigation />
+        {children}
+      </MotionProvider>
     </>
   );
 }

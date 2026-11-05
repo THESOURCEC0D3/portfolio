@@ -19,20 +19,22 @@ export default function Hero() {
       <div className="relative z-10 h-full flex items-center">
         <div className="max-w-7xl mx-auto w-full px-6 md:px-10">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
+            {/* CSS fade-up on load: no JavaScript needed, and the hero
+                image behind it is never hidden */}
+            <p className="pf-intro-rise font-mono text-xs text-[var(--color-gold)] mb-6">
               Now booking 2026 weddings
             </p>
 
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-[var(--color-cream)] leading-[1.05] tracking-tight mb-8">
+            <h1 className="pf-intro-rise [animation-delay:100ms] font-serif text-5xl md:text-7xl lg:text-8xl text-[var(--color-cream)] leading-[1.05] tracking-tight mb-8">
               Captured the way it <span className="italic">felt.</span>
             </h1>
 
-            <p className="text-[var(--color-cream)] text-base md:text-lg max-w-md mb-10 leading-relaxed">
+            <p className="pf-intro-rise [animation-delay:250ms] text-[var(--color-cream)] text-base md:text-lg max-w-md mb-10 leading-relaxed">
               A Port Harcourt photography studio. Weddings, portraits, and brand
               work across Nigeria.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="pf-intro-rise [animation-delay:400ms] flex flex-col sm:flex-row gap-4">
               <Link
                 href="/work/shutter-studios/contact"
                 className="font-mono text-xs px-7 py-3.5 bg-[var(--color-gold)] text-[var(--color-dark)] rounded-full hover:bg-[var(--color-cream)] transition-colors text-center"

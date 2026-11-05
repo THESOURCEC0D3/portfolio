@@ -1,4 +1,7 @@
 import Link from "next/link";
+import Reveal from "@/app/components/motion/Reveal";
+import Stagger, { StaggerItem } from "@/app/components/motion/Stagger";
+import { DIST, STAGGER } from "@/app/components/motion/tokens";
 
 const services = [
   {
@@ -25,7 +28,7 @@ export default function ServicesPreview() {
   return (
     <section className="bg-[var(--color-dark-elevated)] py-24 md:py-32 px-6 md:px-10">
       <div className="max-w-7xl mx-auto">
-        <div className="max-w-2xl mb-16 md:mb-20">
+        <Reveal className="max-w-2xl mb-16 md:mb-20">
           <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
             What We Offer
           </p>
@@ -33,12 +36,16 @@ export default function ServicesPreview() {
             Built around the <span className="italic">moments</span> that
             matter.
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-10 md:gap-12 mb-16">
+        <Stagger
+          stagger={STAGGER.loose}
+          className="grid md:grid-cols-3 gap-10 md:gap-12 mb-16"
+        >
           {services.map((service) => (
-            <div
+            <StaggerItem
               key={service.label}
+              y={DIST.md}
               className="border-t border-[var(--color-cream)]/20 pt-8"
             >
               <p className="font-mono text-xs text-[var(--color-gold)] mb-4">
@@ -50,16 +57,18 @@ export default function ServicesPreview() {
               <p className="font-mono text-xs text-[var(--color-muted)]">
                 Starting at {service.startingPrice}
               </p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
 
-        <Link
-          href="/work/shutter-studios/services"
-          className="font-mono text-xs text-[var(--color-gold)] border-b border-[var(--color-gold)] pb-1 hover:text-[var(--color-cream)] hover:border-[var(--color-cream)] transition-colors"
-        >
-          See full pricing and packages →
-        </Link>
+        <Reveal y={DIST.sm}>
+          <Link
+            href="/work/shutter-studios/services"
+            className="font-mono text-xs text-[var(--color-gold)] border-b border-[var(--color-gold)] pb-1 hover:text-[var(--color-cream)] hover:border-[var(--color-cream)] transition-colors"
+          >
+            See full pricing and packages →
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

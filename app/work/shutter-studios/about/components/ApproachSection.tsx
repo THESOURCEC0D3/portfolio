@@ -1,3 +1,5 @@
+import Reveal from "@/app/components/motion/Reveal";
+
 const approachItems = [
   {
     number: "01",
@@ -23,23 +25,26 @@ export default function ApproachSection() {
   return (
     <section className="py-20 md:py-28 px-6 md:px-10 bg-[var(--color-dark-elevated)]">
       <div className="max-w-4xl mx-auto">
-        <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
-          Our Approach
-        </p>
-        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[var(--color-cream)] leading-[1.1] tracking-tight mb-12">
-          How we <span className="italic">shoot.</span>
-        </h2>
+        <Reveal>
+          <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
+            Our Approach
+          </p>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[var(--color-cream)] leading-[1.1] tracking-tight mb-12">
+            How we <span className="italic">shoot.</span>
+          </h2>
+        </Reveal>
 
         <div className="space-y-12">
           {approachItems.map((item) => (
-            <div key={item.number}>
+            // Long text blocks, so each one fades up as it's reached
+            <Reveal key={item.number}>
               <p className="font-mono text-xs text-[var(--color-muted)] mb-3">
                 {item.number} — {item.label}
               </p>
               <p className="text-[var(--color-cream)] text-base md:text-lg leading-relaxed">
                 {item.description}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

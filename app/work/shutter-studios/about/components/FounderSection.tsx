@@ -1,11 +1,12 @@
 import Image from "next/image";
+import Reveal from "@/app/components/motion/Reveal";
 
 export default function FounderSection() {
   return (
     <section className="py-20 md:py-28 px-6 md:px-10 border-t border-[var(--color-cream)]/10">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-          <div className="relative aspect-[4/5] w-full overflow-hidden">
+          <Reveal className="relative aspect-[4/5] w-full overflow-hidden">
             <Image
               src="/images/shutter-studios/hero/hero-about.jpg"
               alt="Shutter Studios founder portrait"
@@ -13,9 +14,9 @@ export default function FounderSection() {
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={0.15}>
             <p className="font-mono text-xs text-[var(--color-gold)] mb-6">
               The Founder
             </p>
@@ -35,7 +36,7 @@ export default function FounderSection() {
               with patience, to edit with care, and to deliver photographs that
               a family will still want to look at twenty years from now.
             </p>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
