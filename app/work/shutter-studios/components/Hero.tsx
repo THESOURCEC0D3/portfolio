@@ -22,7 +22,7 @@ export default function Hero() {
             {/* CSS fade-up on load: no JavaScript needed, and the hero
                 image behind it is never hidden */}
             <p className="pf-intro-rise font-mono text-xs text-[var(--color-gold)] mb-6">
-              Now booking 2026 weddings
+              Now booking {new Date().getFullYear() + 1} weddings
             </p>
 
             <h1 className="pf-intro-rise [animation-delay:100ms] font-serif text-5xl md:text-7xl lg:text-8xl text-[var(--color-cream)] leading-[1.05] tracking-tight mb-8">

@@ -99,18 +99,12 @@ export default function Footer() {
               <ul className="space-y-3">
                 <li>
                   <a
-                    href="#"
+                    href="https://instagram.com/jonathanprecious.dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-sm text-[var(--color-cream)] hover:text-[var(--color-gold)] transition-colors"
                   >
                     Instagram
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-sm text-[var(--color-cream)] hover:text-[var(--color-gold)] transition-colors"
-                  >
-                    Behance
                   </a>
                 </li>
               </ul>
@@ -145,6 +139,7 @@ export default function Footer() {
               >
                 Jonathan Precious
               </a>
+              . A fictional brand built as a portfolio project.
             </p>
           </Reveal>
         </div>
